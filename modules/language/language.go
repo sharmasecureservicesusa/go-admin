@@ -13,10 +13,12 @@ import (
 )
 
 var (
-	EN = language.English.String()
-	CN = language.Chinese.String()
-	JP = language.Japanese.String()
-	TC = language.TraditionalChinese.String()
+	EN   = language.English.String()
+	CN   = language.Chinese.String()
+	JP   = language.Japanese.String()
+	TC   = language.TraditionalChinese.String()
+	PTBR = language.BrazilianPortuguese.String()
+	RU   = language.Russian.String()
 )
 
 func FixedLanguageKey(key string) string {
@@ -32,10 +34,16 @@ func FixedLanguageKey(key string) string {
 	if key == "tc" {
 		return TC
 	}
+	if key == "pt-br" {
+		return PTBR
+	}
+	if key == "ru" {
+		return RU
+	}
 	return key
 }
 
-var Langs = [...]string{EN, CN, JP, TC}
+var Langs = [...]string{EN, CN, JP, TC, RU}
 
 // Get return the value of default scope.
 func Get(value string) string {
@@ -104,15 +112,19 @@ type LangMap map[string]LangSet
 
 // Lang is the global LangMap.
 var Lang = LangMap{
-	language.Chinese.String():            cn,
-	language.English.String():            en,
-	language.Japanese.String():           jp,
-	language.TraditionalChinese.String(): tc,
+	language.Chinese.String():             cn,
+	language.English.String():             en,
+	language.Japanese.String():            jp,
+	language.TraditionalChinese.String():  tc,
+	language.BrazilianPortuguese.String(): ptbr,
+	language.Russian.String():             ru,
 
-	"cn": cn,
-	"en": en,
-	"jp": jp,
-	"tc": tc,
+	"cn":    cn,
+	"en":    en,
+	"jp":    jp,
+	"tc":    tc,
+	"pt-br": ptbr,
+	"ru":    ru,
 }
 
 // Get get the value from LangMap.
